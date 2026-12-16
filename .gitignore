@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+notebooks/.ipynb_checkpoints/
+Airbnb Data/Listings.csv
+Airbnb Data/Reviews.csv
