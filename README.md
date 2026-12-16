@@ -60,33 +60,33 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 
 ## 3. Data Preparation & Feature Engineering
 
-**Target Variable**
-> price: Filtered to valid positive values (price > 0). Because advertised prices are heavily right-skewed with extreme luxury outliers, models are trained on log1p(price) and inverse-transformed via expm1() prior to computing evaluation metrics in local currency.
+**Target Variable:**
+- **price:** Filtered to valid positive values (price > 0). Because advertised prices are heavily right-skewed with extreme luxury outliers, models are trained on log1p(price) and inverse-transformed via expm1() prior to computing evaluation metrics in local currency.
 
-**Selected Features (18 Input Features)**
+**Selected Features (18 Input Features):**
 
-> Property & Capacity: room_type, property_type, accommodates, bedrooms, minimum_nights, maximum_nights
+- **Property & Capacity:** room_type, property_type, accommodates, bedrooms, minimum_nights, maximum_nights
 
-> Location: neighbourhood, latitude, longitude
+- **Location:** neighbourhood, latitude, longitude
 
-> Host Characteristics: host_is_superhost, host_has_profile_pic, host_identity_verified, host_response_time, host_response_rate, host_acceptance_rate, host_total_listings_count
+- **Host Characteristics:** host_is_superhost, host_has_profile_pic, host_identity_verified, host_response_time, host_response_rate, host_acceptance_rate, host_total_listings_count
 
-> Booking & Reviews: instant_bookable, review_scores_rating
+- **Booking & Reviews:** instant_bookable, review_scores_rating
 
-> Dropped Fields: High-cardinality identifiers (listing_id, name, host_id), raw text/unstructured lists (host_since, host_location, review_scores_value,  review_scores_location, review_scores_checkin,  review_scores_accuracy,  review_scores_communication, review_scores_cleanliness, amenities), and sparsely populated administrative columns (district).
+- **Dropped Fields:** High-cardinality identifiers (listing_id, name, host_id), raw text/unstructured lists (host_since, host_location, review_scores_value,  review_scores_location, review_scores_checkin,  review_scores_accuracy,  review_scores_communication, review_scores_cleanliness, amenities), and sparsely populated administrative columns (district).
 
-**Preprocessing Pipeline**
+**Preprocessing Pipeline:**
 
-**Numeric Features:** Imputed with training-set median via SimpleImputer(strategy="median", add_indicator=True), automatically preserving missingness signals (such as missing bedrooms on studio listings or missing review scores on new listings).
+> **Numeric Features:** Imputed with training-set median via SimpleImputer(strategy="median", add_indicator=True), automatically preserving missingness signals (such as missing bedrooms on studio listings or missing review scores on new listings).
 
-**Categorical & Binary Features:** 't'/'f' flags mapped to uniform string categories, missing values imputed with "Unknown", and encoded with OneHotEncoder(handle_unknown="ignore", min_frequency=50).
+> **Categorical & Binary Features:** 't'/'f' flags mapped to uniform string categories, missing values imputed with "Unknown", and encoded with OneHotEncoder(handle_unknown="ignore", min_frequency=50).
 
 ## 4. Model Comparison & Evaluation Results
 
 **Single-City Prototype (Paris — EUR €)**
 **Four candidate pipelines were benchmarked on an 80/20 train/test split (64,628 listings):**
 
-    | Model | Test MAE (€) | Test RMSE (€) | Test R2 | Notes                               |
+    | Model | Test MAE (€) | Test RMSE (€) | Test R^2 | Notes                               |
     |-------|--------------|---------------|---------|-------------------------------------|
     |Baseline (Median) | 55.86 € | 220.94 € | -0.0224 | Naive benchmark | 
     |Ridge Regression (Scaled) | 43.00 € | 242.37 € | -0.2304 | Sensitive to extreme luxury tail | 
@@ -97,7 +97,7 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 
 **The winning Random Forest pipeline was scaled across all 10 cities (279,599 total listings), reducing MAE below the baseline in every market:**
 
-    | City | Listings | Baseline MAE | Random Forest MAE | Random Forest RMSE | Random Forest R2 | 
+    | City | Listings | Baseline MAE | Random Forest MAE | Random Forest RMSE | Random Forest R^2 | 
     |------|----------|--------------|-------------------|--------------------|-----------------|
     | Bangkok (THB ฿) | 19,360 | 1,452.82 | 1,034.47 | 7,713.90 | 0.0601 | 
     | Cape Town (ZAR R) | 19,086 | 1,683.19 | 912.09 | 3,347.00 | 0.6115 | 
@@ -134,8 +134,8 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 
 ## 7. Limitations & Future Improvements
 
-**No Occupancy or Revenue Data:** Listings.csv reflects advertised asking prices only—not confirmed bookings, occupancy rates, or actual host earnings.
+- **No Occupancy or Revenue Data:** Listings.csv reflects advertised asking prices only—not confirmed bookings, occupancy rates, or actual host earnings.
 
-**Unstructured Luxury Signals:** Incorporating interior square footage, high-resolution listing imagery, and NLP embeddings from listing titles/amenities would substantially improve accuracy on luxury properties.
+- **Unstructured Luxury Signals:** Incorporating interior square footage, high-resolution listing imagery, and NLP embeddings from listing titles/amenities would substantially improve accuracy on luxury properties.
 
-**Hyperparameter Regularization:** Tuning max_depth and min_samples_leaf per city can reduce training overfitting and further stabilize out-of-sample RMSE.
+- **Hyperparameter Regularization:** Tuning max_depth and min_samples_leaf per city can reduce training overfitting and further stabilize out-of-sample RMSE.
