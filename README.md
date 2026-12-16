@@ -42,16 +42,19 @@ This project focuses on building supervised machine learning regression models (
 
 ```text
 Airbnb_price_prediction_project/
-├── Airbnb Data/           # Raw datasets (Listings.csv, Reviews.csv, data dictionaries)
-├── notebooks/             # Reproducible EDA, modeling, diagnostics, and 10-city scaling notebook
-├── models/                # Serialized city-specific Random Forest pipelines (rf_<city>.joblib)
-├── src/
-│   └── predict.py         # CLI/module inference script with input validation & currency formatting
+|
+├── Airbnb Data/
+|   └──Data dictionaries          
+├── notebooks/            
+├── models/               
+│   └── predict.py         
 ├── tests/
-│   └── test_prediction.py # Automated pytest suite verifying valid predictions & input validation
+│   └── test_prediction.py
+├──.gitattributes
+├──.gitignore
 ├── Airbnb_Market_Intelligence_Report_Machine_Learning.pdf
-│                           # Full project report
-└── README.md              # Project documentation
+├──README.md                          
+└── requirements.txt            
 ```
 
 ## Full Report
