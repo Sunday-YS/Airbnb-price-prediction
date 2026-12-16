@@ -27,9 +27,13 @@ This project focuses on building supervised machine learning regression models (
 ## Data Limitations and Ethics
 
 **Currency Differences:** Listings.csv does not include a dedicated currency column, so raw prices across the 10 cities cannot be directly combined or compared because they don't share the same currency.
+
 **Missing Values:** Key fields—including district information, host response/acceptance indicators, bedrooms, and listing-level review scores—contain missing values that require documented investigation and treatment.
+
 **Duplicate Review IDs & Review Scope:** Reviews.csv contains 160 duplicated review_id values and includes only dates and identifiers (no written review text or individual ratings). Sentiment analysis is not supported, and any engineered review-activity features must account for these duplicates.
+
 **Occupancy & Revenue:** Advertised listing prices do not establish actual bookings, occupancy rates, or realized rental revenue.
+
 **Data Privacy & Ethics:** Analysis and outputs will avoid exposing unnecessary host or reviewer identifying information, and all conclusions will remain strictly grounded in the supplied records.
 
 ---
@@ -57,25 +61,25 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 ## 3. Data Preparation & Feature Engineering
 
 **Target Variable**
-    - price: Filtered to valid positive values (price > 0). Because advertised prices are heavily right-skewed with extreme luxury outliers, models are trained on log1p(price) and inverse-transformed via expm1() prior to computing evaluation metrics in local currency.
+> price: Filtered to valid positive values (price > 0). Because advertised prices are heavily right-skewed with extreme luxury outliers, models are trained on log1p(price) and inverse-transformed via expm1() prior to computing evaluation metrics in local currency.
 
 **Selected Features (18 Input Features)**
 
-    - Property & Capacity: room_type, property_type, accommodates, bedrooms, minimum_nights, maximum_nights
+> Property & Capacity: room_type, property_type, accommodates, bedrooms, minimum_nights, maximum_nights
 
-    - Location: neighbourhood, latitude, longitude
+> Location: neighbourhood, latitude, longitude
 
-    - Host Characteristics: host_is_superhost, host_has_profile_pic, host_identity_verified, host_response_time, host_response_rate, host_acceptance_rate, host_total_listings_count
+> Host Characteristics: host_is_superhost, host_has_profile_pic, host_identity_verified, host_response_time, host_response_rate, host_acceptance_rate, host_total_listings_count
 
-    - Booking & Reviews: instant_bookable, review_scores_rating
+> Booking & Reviews: instant_bookable, review_scores_rating
 
-    - Dropped Fields: High-cardinality identifiers (listing_id, name, host_id), raw text/unstructured lists (host_since, host_location, review_scores_value,  review_scores_location, review_scores_checkin,  review_scores_accuracy,  review_scores_communication, review_scores_cleanliness, amenities), and sparsely populated administrative columns (district).
+> Dropped Fields: High-cardinality identifiers (listing_id, name, host_id), raw text/unstructured lists (host_since, host_location, review_scores_value,  review_scores_location, review_scores_checkin,  review_scores_accuracy,  review_scores_communication, review_scores_cleanliness, amenities), and sparsely populated administrative columns (district).
 
 **Preprocessing Pipeline**
 
-    - Numeric Features: Imputed with training-set median via SimpleImputer(strategy="median", add_indicator=True), automatically preserving missingness signals (such as missing bedrooms on studio listings or missing review scores on new listings).
+**Numeric Features:** Imputed with training-set median via SimpleImputer(strategy="median", add_indicator=True), automatically preserving missingness signals (such as missing bedrooms on studio listings or missing review scores on new listings).
 
-    - Categorical & Binary Features: 't'/'f' flags mapped to uniform string categories, missing values imputed with "Unknown", and encoded with OneHotEncoder(handle_unknown="ignore", min_frequency=50).
+**Categorical & Binary Features:** 't'/'f' flags mapped to uniform string categories, missing values imputed with "Unknown", and encoded with OneHotEncoder(handle_unknown="ignore", min_frequency=50).
 
 ## 4. Model Comparison & Evaluation Results
 
@@ -116,6 +120,7 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 
 **Prerequisites**
     - Python 3.11+ with pandas, numpy, scikit-learn, joblib, and pytest installed.
+    
 **Running Inference**
 ```bash
     python src/predict.py
