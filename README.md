@@ -86,7 +86,7 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 **Single-City Prototype (Paris — EUR €)**
 **Four candidate pipelines were benchmarked on an 80/20 train/test split (64,628 listings):**
 
-| Model | Test MAE (€) | Test RMSE (€) | Test R^2 | Notes                               |
+| Model | Test MAE (€) | Test RMSE (€) | Test $R^2$ | Notes                               |
 |-------|--------------|---------------|---------|-------------------------------------|
 |Baseline (Median) | 55.86 € | 220.94 € | -0.0224 | Naive benchmark | 
 |Ridge Regression (Scaled) | 43.00 € | 242.37 € | -0.2304 | Sensitive to extreme luxury tail | 
@@ -97,7 +97,7 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 
 **The winning Random Forest pipeline was scaled across all 10 cities (279,599 total listings), reducing MAE below the baseline in every market:**
 
-| City | Listings | Baseline MAE | Random Forest MAE | Random Forest RMSE | Random Forest R^2 | 
+| City | Listings | Baseline MAE | Random Forest MAE | Random Forest RMSE | Random Forest $R^2$ | 
 |------|----------|--------------|-------------------|--------------------|-----------------|
 | Bangkok (THB ฿) | 19,360 | 1,452.82 | 1,034.47 | 7,713.90 | 0.0601 | 
 | Cape Town (ZAR R) | 19,086 | 1,683.19 | 912.09 | 3,347.00 | 0.6115 | 
