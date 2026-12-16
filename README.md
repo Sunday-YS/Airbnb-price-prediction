@@ -86,29 +86,29 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 **Single-City Prototype (Paris — EUR €)**
 **Four candidate pipelines were benchmarked on an 80/20 train/test split (64,628 listings):**
 
-    | Model | Test MAE (€) | Test RMSE (€) | Test R^2 | Notes                               |
-    |-------|--------------|---------------|---------|-------------------------------------|
-    |Baseline (Median) | 55.86 € | 220.94 € | -0.0224 | Naive benchmark | 
-    |Ridge Regression (Scaled) | 43.00 € | 242.37 € | -0.2304 | Sensitive to extreme luxury tail | 
-    |HistGradientBoosting | 38.14 € | 203.83 € | 0.1298 | Strong MAE, slightly higher RMSE | 
-    |Random Forest (Selected) | 38.23 € | 199.03 € | 0.1703 | Best balance of MAE, RMSE, and $R^2$|
+| Model | Test MAE (€) | Test RMSE (€) | Test R^2 | Notes                               |
+|-------|--------------|---------------|---------|-------------------------------------|
+|Baseline (Median) | 55.86 € | 220.94 € | -0.0224 | Naive benchmark | 
+|Ridge Regression (Scaled) | 43.00 € | 242.37 € | -0.2304 | Sensitive to extreme luxury tail | 
+|HistGradientBoosting | 38.14 € | 203.83 € | 0.1298 | Strong MAE, slightly higher RMSE | 
+|Random Forest (Selected) | 38.23 € | 199.03 € | 0.1703 | Best balance of MAE, RMSE, and $R^2$|
 
 **Scaling Across All 10 Cities (Local Currencies)**
 
 **The winning Random Forest pipeline was scaled across all 10 cities (279,599 total listings), reducing MAE below the baseline in every market:**
 
-    | City | Listings | Baseline MAE | Random Forest MAE | Random Forest RMSE | Random Forest R^2 | 
-    |------|----------|--------------|-------------------|--------------------|-----------------|
-    | Bangkok (THB ฿) | 19,360 | 1,452.82 | 1,034.47 | 7,713.90 | 0.0601 | 
-    | Cape Town (ZAR R) | 19,086 | 1,683.19 | 912.09 | 3,347.00 | 0.6115 | 
-    | Hong Kong (HKD HK$) | 7,087 | 515.61 | 348.37 | 2,500.40 | 0.0727 | 
-    | Istanbul (TRY ₺) | 24,517 | 462.65 | 382.54 | 4,811.59 | 0.0181 | 
-    | Mexico City (MXN MX$) | 20,058 | 735.52 | 518.34 | 3,305.90 | 0.0995 | 
-    | New York (USD $) | 36,984 | 80.17 | 50.72 | 213.22 | 0.2174 | 
-    | Paris (EUR €) | 64,628 | 55.86 | 38.29 | 199.09 | 0.1698 | 
-    | Rio de Janeiro (BRL R$) | 26,608 | 628.18 | 463.78 | 3,881.45 | 0.1980 | 
-    | Rome (EUR €) | 27,641 | 57.01 | 40.48 | 196.11 | 0.5639 | 
-    | Sydney (AUD A$) | 33,630 | 149.48 | 90.13 | 478.10 | 0.2168 |
+| City | Listings | Baseline MAE | Random Forest MAE | Random Forest RMSE | Random Forest R^2 | 
+|------|----------|--------------|-------------------|--------------------|-----------------|
+| Bangkok (THB ฿) | 19,360 | 1,452.82 | 1,034.47 | 7,713.90 | 0.0601 | 
+| Cape Town (ZAR R) | 19,086 | 1,683.19 | 912.09 | 3,347.00 | 0.6115 | 
+| Hong Kong (HKD HK$) | 7,087 | 515.61 | 348.37 | 2,500.40 | 0.0727 | 
+| Istanbul (TRY ₺) | 24,517 | 462.65 | 382.54 | 4,811.59 | 0.0181 | 
+| Mexico City (MXN MX$) | 20,058 | 735.52 | 518.34 | 3,305.90 | 0.0995 | 
+| New York (USD $) | 36,984 | 80.17 | 50.72 | 213.22 | 0.2174 | 
+| Paris (EUR €) | 64,628 | 55.86 | 38.29 | 199.09 | 0.1698 | 
+| Rio de Janeiro (BRL R$) | 26,608 | 628.18 | 463.78 | 3,881.45 | 0.1980 | 
+| Rome (EUR €) | 27,641 | 57.01 | 40.48 | 196.11 | 0.5639 | 
+| Sydney (AUD A$) | 33,630 | 149.48 | 90.13 | 478.10 | 0.2168 |
 
 ## 5. Diagnostics, Error Analysis & Feature Importance
 
