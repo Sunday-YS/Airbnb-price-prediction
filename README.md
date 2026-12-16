@@ -112,11 +112,11 @@ The complete analysis is available in [Airbnb Market Intelligence Report — Mac
 
 ## 5. Diagnostics, Error Analysis & Feature Importance
 
-**Top Feature Drivers (Paris):** Property capacity (bedrooms ~26.9%, accommodates ~8.0%) and micro-location (latitude ~12.8%, longitude ~11.6%) account for nearly 60% of predictive importance, followed by commercial host scale (host_total_listings_count ~4.7%) and boutique hotel classification.
+1. **Top Feature Drivers (Paris):** Property capacity (bedrooms ~26.9%, accommodates ~8.0%) and micro-location (latitude ~12.8%, longitude ~11.6%) account for nearly 60% of predictive importance, followed by commercial host scale (host_total_listings_count ~4.7%) and boutique hotel classification.
 
-**Overfitting Check:** Unconstrained Random Forest trees achieve 17.32 € Train MAE (0.5380 $R^2$) vs. 38.23 € Test MAE (0.1703 $R^2$), indicating moderate variance on training folds.
+2. **Overfitting Check:** Unconstrained Random Forest trees achieve 17.32 € Train MAE (0.5380 $R^2$) vs. 38.23 € Test MAE (0.1703 $R^2$), indicating moderate variance on training folds.
 
-**Error Analysis:** The largest absolute errors occur on ultra-luxury outliers (2,200 € – 11,600 €/night) that share identical structured metadata (bedrooms, accommodates) with standard apartments, causing the model to predict typical neighborhood rates.
+   **Error Analysis:** The largest absolute errors occur on ultra-luxury outliers (2,200 € – 11,600 €/night) that share identical structured metadata (bedrooms, accommodates) with standard apartments, causing the model to predict typical neighborhood rates.
 
 ## 6. Setup, Usage & Testing
 
